@@ -122,18 +122,16 @@ hr {
 /* Entrance Animations - simplified to not block paint */
 @keyframes heroFade {
     0% {
-        opacity: 0;
         transform: translateY(15px);
     }
     100% {
-        opacity: 1;
         transform: translateY(0);
     }
 }
 
 /* Make initial state not invisible if JS takes time */
 .reveal {
-    animation: heroFade 0.6s ease both;
+    animation: heroFade 0.6s ease forwards;
 }
 
 .delay-1 { animation-delay: 0.1s; }
@@ -150,13 +148,11 @@ section {
 }
 
 .js-enabled section {
-    opacity: 0;
     transform: translateY(20px);
     transition: all 0.6s ease-out;
 }
 
 section.is-revealed, section.reveal {
-    opacity: 1 !important;
     transform: translateY(0) !important;
 }
 
