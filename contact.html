@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact me</title>
+    <meta name="description" content="Contact Neeraj N, CND student at IIIT Hyderabad.">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.className += ' js-enabled';</script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <nav aria-label="Main Navigation">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="myprojects.html">PROJECTS</a>
+            <a href="contact.html">CONTACT</a>
+            <button id="themeToggle">Toggle Theme</button>
+        </nav>
+
+        <h2>Contact Me</h2>
+
+        <form id="ContactForm">
+            <label for="name">Name:</label>
+            <input id="name" type="text" name="username" required autocomplete="name">
+
+            <label for="email">Email:</label>
+            <input id="email" type="email" name="email" required autocomplete="email">
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button type="submit">SUBMIT</button>
+        </form>
+
+        <p id="response"></p>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <footer>
+        <p>&copy; neeraj_naduvilayil</p>
+    </footer>
+
+</body>
+
+</html>

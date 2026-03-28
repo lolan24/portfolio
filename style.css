@@ -1,0 +1,293 @@
+:root {
+    /* COLORS */
+    --bg-primary: #111111;
+    --text-primary: #f5f5f5;
+    --text-secondary: #a3a3a3; /* Improved contrast ratio */
+    --border-color: #333333;
+
+    /* LIGHT THEME */
+    --bg-light: #ffffff;
+    --text-light: #111111;
+
+    /* SPACING */
+    --space-sm: 10px;
+    --space-md: 20px;
+    --space-lg: 40px;
+
+    /* FONT */
+    --font-main: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    margin: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    margin-bottom: var(--space-lg);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; /* Better for mobile */
+}
+
+nav a {
+    margin-right: var(--space-md);
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+    margin-bottom: 10px;
+}
+
+nav a:hover, nav a:focus {
+    color: var(--text-primary);
+    outline: none; /* Focus indicator below if needed */
+}
+
+/* THEME TOGGLE */
+#themeToggle {
+    margin-left: auto;
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#themeToggle:hover, #themeToggle:focus {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+    outline: none;
+}
+
+/* LIGHT MODE */
+body.light {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+}
+
+body.light nav a {
+    color: var(--text-light);
+}
+
+body.light hr {
+    border-top: 1px solid var(--border-color);
+}
+
+body.light .content {
+    color: #444444; /* Darker secondary text in light mode */
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: var(--space-sm);
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: var(--space-sm);
+}
+
+h3 {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-sm);
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: var(--space-md);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: var(--space-lg) 0;
+}
+
+/* Entrance Animations - simplified to not block paint */
+@keyframes heroFade {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Make initial state not invisible if JS takes time */
+.reveal {
+    animation: heroFade 0.6s ease both;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+.delay-6 { animation-delay: 0.6s; }
+.delay-7 { animation-delay: 0.7s; }
+
+/* Scroll-triggered animation */
+section {
+    padding-bottom: var(--space-sm); /* Adjusted for layout */
+}
+
+.js-enabled section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+}
+
+section.is-revealed, section.reveal {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* About Page Specific Styles */
+.about-content {
+    display: flex;
+    gap: var(--space-lg);
+    align-items: flex-start;
+    flex-wrap: wrap; /* Responsive */
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-content img {
+    width: 200px;
+    border-radius: 10px;
+    background-color: var(--border-color); /* Placeholder color during load */
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 15px;
+    padding-left: 10px;
+    border-left: 2px solid var(--border-color);
+}
+
+.content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+li.active .content {
+    max-height: 300px;
+}
+
+.title {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Form Styles for Contact Page */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border-radius: 5px;
+    font-family: var(--font-main);
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid var(--text-secondary);
+    border-color: transparent;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+form button {
+    margin-top: 25px;
+    padding: 10px;
+    background-color: var(--border-color);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 150px;
+    align-self: center;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+form button:hover, form button:focus {
+    background-color: var(--text-secondary);
+    color: var(--bg-primary);
+    outline: none;
+}
+
+#response {
+    margin-top: 15px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Projects Page Styles */
+.projects-section {
+    border: 1px solid var(--border-color);
+    padding: var(--space-md);
+    border-radius: 10px;
+    margin-bottom: var(--space-lg);
+}
+
+footer {
+    margin-top: var(--space-lg);
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
